@@ -2,7 +2,7 @@
 import React from 'react';
 import { User, ReadingPlan, View } from '../types';
 import { STREAK_VISUALS, DUMMY_PLANS } from '../constants';
-import { BookText, BarChart3, Flame, Store } from 'lucide-react';
+import { BookText, BarChart3, Flame, Store, Package } from 'lucide-react';
 
 interface DashboardProps {
   user: User;
@@ -34,11 +34,36 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onStartReading, navigateTo 
         <div className="space-y-6">
             <h1 className="text-3xl font-bold">Welcome back, {name}!</h1>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                 <StatCard label="Level" value={level} icon={<img src={`https://api.dicebear.com/8.x/bottts/svg?seed=${user.name}`} alt="avatar" className="w-6 h-6"/>} />
-                 <StatCard label="Rank Points" value={rankPoints.toLocaleString()} icon={<BarChart3 className="w-6 h-6 text-indigo-400" />} />
-                 <StatCard label="Current Streak" value={`${currentStreak} Days`} icon={<Flame className="w-6 h-6 text-indigo-400" />} />
-                 <StatCard label="Mileage" value={user.mileage.toLocaleString()} icon={<Store className="w-6 h-6 text-indigo-400" />} onClick={() => navigateTo('shop')} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                 <StatCard 
+                    label="Level" 
+                    value={level} 
+                    icon={<img src={`https://api.dicebear.com/8.x/bottts/svg?seed=${user.name}`} alt="avatar" className="w-6 h-6"/>} 
+                    onClick={() => navigateTo('profile')}
+                 />
+                 <StatCard 
+                    label="Rank Points" 
+                    value={rankPoints.toLocaleString()} 
+                    icon={<BarChart3 className="w-6 h-6 text-indigo-400" />} 
+                    onClick={() => navigateTo('ranking')}
+                 />
+                 <StatCard 
+                    label="Current Streak" 
+                    value={`${currentStreak} Days`} 
+                    icon={<Flame className="w-6 h-6 text-indigo-400" />} 
+                 />
+                 <StatCard 
+                    label="Inventory" 
+                    value={`${user.titles.length + user.profileItems.length} Items`} 
+                    icon={<Package className="w-6 h-6 text-indigo-400" />} 
+                    onClick={() => navigateTo('inventory')}
+                 />
+                 <StatCard 
+                    label="Mileage" 
+                    value={user.mileage.toLocaleString()} 
+                    icon={<Store className="w-6 h-6 text-indigo-400" />} 
+                    onClick={() => navigateTo('shop')} 
+                />
             </div>
 
             <div className="bg-gray-800/50 p-6 rounded-lg">

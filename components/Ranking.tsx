@@ -17,10 +17,16 @@ const Ranking: React.FC<RankingProps> = ({ currentUser, allUsers }) => {
     const now = new Date();
     const year = now.getFullYear();
     const month = now.getMonth(); // 0-11
-    if (month < 6) {
-      return `Regular Season ${year} (Jan - Jun)`;
-    }
-    return `Regular Season ${year} (Jun - Dec)`;
+    
+    // Logic based on prompt:
+    // 2025 Jun-Dec (H2) -> Regular Season 1
+    // 2026 Jan-Jun (H1) -> Regular Season 2
+    // 2026 Jun-Dec (H2) -> Regular Season 3
+    
+    let seasonNum = (year - 2025) * 2 + (month < 6 ? 0 : 1);
+    if (seasonNum < 1) seasonNum = 1; // Default for time before H2 2025
+
+    return `Regular Season ${seasonNum}`;
   };
 
   const filteredUsers = useMemo(() => {
@@ -46,10 +52,12 @@ const Ranking: React.FC<RankingProps> = ({ currentUser, allUsers }) => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Rankings</h1>
-        <div className="text-right">
-          <p className="font-semibold text-indigo-400">{getSeason()}</p>
+      <div className="flex flex-col items-center justify-center pb-2">
+        <h2 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 mb-6 text-center drop-shadow-sm">
+            {getSeason()}
+        </h2>
+        <div className="w-full flex justify-start">
+            <h1 className="text-3xl font-bold text-white">Rankings</h1>
         </div>
       </div>
 

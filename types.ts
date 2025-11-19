@@ -50,4 +50,4 @@ export interface Quiz {
     correctAnswer: string;
 }
 
-export type View = 'dashboard' | 'planner' | 'ranking' | 'shop' | 'profile' | 'reading' | 'quiz';
+export type View = 'dashboard' | 'planner' | 'ranking' | 'shop' | 'profile' | 'reading' | 'quiz' | 'inventory';

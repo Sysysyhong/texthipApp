@@ -8,6 +8,7 @@ import Shop from './components/Shop';
 import Profile from './components/Profile';
 import ReadingSession from './components/ReadingSession';
 import QuizPage from './components/QuizPage';
+import Inventory from './components/Inventory';
 import { DUMMY_USERS, DUMMY_SHOP_ITEMS } from './constants';
 import { Flame, BookOpen, BarChart3, Store, User as UserIcon } from 'lucide-react';
 
@@ -117,6 +118,8 @@ const App: React.FC = () => {
                 onComplete={completeQuizAndSession}
             />
         );
+      case 'inventory':
+        return <Inventory user={currentUser} />;
       default:
         return <Dashboard user={currentUser} onStartReading={startReadingSession} navigateTo={navigateTo} />;
     }

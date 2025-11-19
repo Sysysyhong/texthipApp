@@ -1,3 +1,4 @@
+
 import { GoogleGenAI, Type } from "@google/genai";
 import { Book, Quiz } from '../types';
 
@@ -86,6 +87,48 @@ export const getBookRecommendations = async (readingHistoryTitles: string[]): Pr
         }));
     } catch (error) {
         console.error("Error getting book recommendations:", error);
+        return [];
+    }
+};
+
+export const searchBooks = async (query: string): Promise<Book[]> => {
+    const prompt = `Search for 5 books that match the query: "${query}". For each book, provide the title, author, a one-sentence description, and a difficulty rating from 1 (easy) to 5 (expert).`;
+
+    try {
+        const response = await ai.models.generateContent({
+            model: "gemini-2.5-flash",
+            contents: prompt,
+            config: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: Type.ARRAY,
+                    items: {
+                        type: Type.OBJECT,
+                        properties: {
+                            title: { type: Type.STRING },
+                            author: { type: Type.STRING },
+                            description: { type: Type.STRING },
+                            difficulty: { type: Type.INTEGER }
+                        },
+                        required: ["title", "author", "description", "difficulty"]
+                    }
+                }
+            }
+        });
+
+        const jsonText = response.text.trim();
+        const searchResults = JSON.parse(jsonText);
+
+        return searchResults.map((book: any, index: number) => ({
+            id: `search_${Date.now()}_${index}`,
+            title: book.title,
+            author: book.author,
+            difficulty: book.difficulty,
+            coverImage: `https://picsum.photos/seed/${book.title.replace(/\s/g, '')}/200/300`,
+            content: book.description // Use description as placeholder content
+        }));
+    } catch (error) {
+        console.error("Error searching for books:", error);
         return [];
     }
 };
